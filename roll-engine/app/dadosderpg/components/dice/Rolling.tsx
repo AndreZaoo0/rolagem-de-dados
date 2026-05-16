@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useDiceRoller } from "../../hooks/UseDiceRoller";
+import { useDiceRoller } from "../../hooks/useDiceRoller";
 import DiceButtons from "./DiceButtons";
 import QuantityControl from "./QuantityControl";
 import RollHistory from "./RollHistory";

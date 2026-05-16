@@ -6,7 +6,7 @@ body {
 }
 /*tailwind >>>> css*/
 h1 {
-  @apply text-4xl font-bold text-center text-emerald-400;
+  @apply text-4xl font-bold text-center text-yellow-300;
 }
 h2 {
   @apply text-3xl font-semibold text-yellow-300;
@@ -22,9 +22,9 @@ a {
   @apply text-blue-300 hover:text-amber-500;
 }
 button {
-  @apply bg-blue-600 text-white px-2 py-2 rounded hover:bg-fuchsia-500;
+  @apply border-3 border-yellow-400 text-white px-2 py-2 rounded hover:bg-yellow-400 hover:text-black transition-colors duration-300;
 }
 
 input:not(:in-range) {
-  @aplly border: 5px amber-200;
+  @apply border-3 border-yellow-400 text-white px-2 py-1 rounded bg-amber-950;
 }

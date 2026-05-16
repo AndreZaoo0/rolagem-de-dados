@@ -29,7 +29,7 @@ export default function DiceButtons({
           <button
             key={`${lados.valor}-${index}`}
             onClick={() => onGerarValorDado(lados.valor)}
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+            className="bg-amber-950 text-white font-bold py-2 px-4 rounded"
           >
             D{lados.symbol}
           </button>
@@ -37,7 +37,7 @@ export default function DiceButtons({
         {dadoCustomizado && (
           <button
             onClick={() => onGerarValorDado(dadoCustomizado)}
-            className="bg-violet-600 hover:bg-violet-700 text-white font-bold py-2 px-4 rounded"
+            className="bg-amber-950 hover:bg-amber-700 text-white font-bold py-2 px-4 rounded"
           >
             D{dadoCustomizado}
           </button>

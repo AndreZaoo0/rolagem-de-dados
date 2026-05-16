@@ -10,7 +10,7 @@ export default function HistoryItens({ item }: Props) {
 
   const numerosVisiveis = expandir ? item.rolls : item.rolls.slice(0, 9);
   return (
-    <div key={item.id} className="bg-zinc-800 p-3 rounded text-white">
+    <div key={item.id} className="bg-gray-950s p-3 rounded">
       <p className="text-3xl font-bold rounded px-3 py-3 mb-3 text-center">
         Total: {item.valor}
       </p>
@@ -22,7 +22,7 @@ export default function HistoryItens({ item }: Props) {
       {item.rolls.length > 5 && (
         <button
           onClick={() => setExpandir(!expandir)}
-          className="mt-2 text-sm text-blue-400 hover:text-blue-300"
+          className="mt-2 text-sm bg-amber-950 rounded"
         >
           {expandir ? "▲" : "▼"}
         </button>

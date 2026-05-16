@@ -5,9 +5,9 @@ type Props = {
 
 export default function QuantityControl({ quantidade, setQuantidade }: Props) {
   return (
-    <div className="text-amber-200 justify-center text-center mt-6">
-      <label className="border px-2 py-2 inline-flex gap-2 items-center rounded">
-        Quantidade:
+    <div className="text-white justify-center text-center mt-6">
+      <label className="border-2 border-yellow-400 px-2 py-2 inline-flex gap-2 items-center rounded">
+        Número de dados:
         <input
           type="text"
           inputMode="numeric"
@@ -21,16 +21,16 @@ export default function QuantityControl({ quantidade, setQuantidade }: Props) {
           onBlur={() => {
             if (quantidade < 1) setQuantidade(1);
           }}
-          className="w-12 text-center text-white"
+          className="w-14 text-xl text-center text-white bg-amber-400 rounded"
         />
         <button
-          className="border px-2 py-1 text-lg rounded"
+          className="border w-8 py-1 text-xl bg-amber-950 rounded"
           onClick={() => setQuantidade(Math.max(1, quantidade - 1))}
         >
           -
         </button>
         <button
-          className="border px-2 py-1 text-lg rounded"
+          className="border w-8 py-1 text-xl bg-amber-950 rounded"
           onClick={() => setQuantidade(Math.min(99, quantidade + 1))}
         >
           +
