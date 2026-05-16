@@ -10,6 +10,7 @@ export default function Rolling() {
   const { historico, rolar } = useDiceRoller();
   const [dadoCustomizado, setDadoCustomizado] = useState<number | null>(null);
   const [quantidade, setQuantidade] = useState(1);
+  const [bonus, setBonus] = useState(0);
 
   return (
     <div>
@@ -20,10 +21,15 @@ export default function Rolling() {
       <DiceButtons
         dadoCustomizado={dadoCustomizado}
         onAdicionarDado={setDadoCustomizado}
-        onGerarValorDado={(lados) => rolar(lados, quantidade)}
+        onGerarValorDado={(lados) => rolar(lados, quantidade, bonus)}
       />
 
-      <QuantityControl quantidade={quantidade} setQuantidade={setQuantidade} />
+      <QuantityControl
+        quantidade={quantidade}
+        setQuantidade={setQuantidade}
+        bonus={bonus}
+        setBonus={setBonus}
+      />
 
       <RollHistory historico={historico} />
     </div>

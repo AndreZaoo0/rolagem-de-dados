@@ -7,8 +7,8 @@ type Props = {
 
 export default function RollHistory({ historico }: Props) {
   return (
-    <div className="max-w-xl mx-auto mt-8 border-2 border-amber-400 rounded-lg p-4">
-      <h2 className="text-xl text-center mb-4">Histórico</h2>
+    <div className="max-w-xl mx-auto mt-2 border-2 border-amber-400 rounded-lg p-4">
+      <h2 className="text-xl text-center mb-6">Histórico</h2>
       <p className="text-center">
         Este histórico exibe apenas os ultimos 10 resultados
       </p>

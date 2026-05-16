@@ -17,10 +17,6 @@ h3 {
 p {
   @apply text-lg text-amber-200;
 }
-
-a {
-  @apply text-blue-300 hover:text-amber-500;
-}
 button {
   @apply border-3 border-yellow-400 text-white px-2 py-2 rounded hover:bg-yellow-400 hover:text-black transition-colors duration-300;
 }

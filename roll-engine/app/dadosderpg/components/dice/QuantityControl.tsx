@@ -1,11 +1,18 @@
 type Props = {
   quantidade: number;
   setQuantidade: (valor: number) => void;
+  bonus: number;
+  setBonus: (valor: number) => void;
 };
 
-export default function QuantityControl({ quantidade, setQuantidade }: Props) {
+export default function QuantityControl({
+  quantidade,
+  setQuantidade,
+  bonus,
+  setBonus,
+}: Props) {
   return (
-    <div className="text-white justify-center text-center mt-6">
+    <div className="text-white flex flex-col justify-center items-center text-center mt-2 gap-2">
       <label className="border-2 border-yellow-400 px-2 py-2 inline-flex gap-2 items-center rounded">
         Número de dados:
         <input
@@ -32,6 +39,22 @@ export default function QuantityControl({ quantidade, setQuantidade }: Props) {
         <button
           className="border w-8 py-1 text-xl bg-amber-950 rounded"
           onClick={() => setQuantidade(Math.min(99, quantidade + 1))}
+        >
+          +
+        </button>
+      </label>
+      <label className="border-2 border-yellow-400 px-2 py-2 inline-flex gap-2 items-center roundeds">
+        Bônus:
+        <button
+          className="border w-8 py-1 text-xl bg-amber-950 rounded"
+          onClick={() => setBonus(Math.max(-99, bonus - 1))}
+        >
+          -
+        </button>
+        <span className="text-xl">{bonus}</span>
+        <button
+          className="border w-8 py-1 text-xl bg-amber-950 rounded"
+          onClick={() => setBonus(Math.min(99, bonus + 1))}
         >
           +
         </button>
