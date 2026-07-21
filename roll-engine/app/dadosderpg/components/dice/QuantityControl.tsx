@@ -12,9 +12,9 @@ export default function QuantityControl({
   setBonus,
 }: Props) {
   return (
-    <div className="text-white flex flex-col justify-center items-center text-center mt-2 gap-2">
-      <label className="border-2 border-yellow-400 px-2 py-2 inline-flex gap-2 items-center rounded">
-        Número de dados:
+    <div className="text-white grid grid-flow-col justify-center items-center text-center mt-2 gap-2">
+      <div className="border-2 border-yellow-400 px-2 py-2 inline-flex gap-2 items-center rounded">
+        <label className="whitespace-nowrap">Número de dados:</label>
         <input
           type="text"
           inputMode="numeric"
@@ -28,37 +28,55 @@ export default function QuantityControl({
           onBlur={() => {
             if (quantidade < 1) setQuantidade(1);
           }}
-          className="w-14 text-xl text-center text-white bg-amber-400 rounded"
+          className="w-14 text-xl text-center text-white bg-amber-950 rounded"
         />
         <button
+          type="button"
           className="border w-8 py-1 text-xl bg-amber-950 rounded"
           onClick={() => setQuantidade(Math.max(1, quantidade - 1))}
         >
           -
         </button>
         <button
+          type="button"
           className="border w-8 py-1 text-xl bg-amber-950 rounded"
           onClick={() => setQuantidade(Math.min(99, quantidade + 1))}
         >
           +
         </button>
-      </label>
-      <label className="border-2 border-yellow-400 px-2 py-2 inline-flex gap-2 items-center roundeds">
-        Bônus:
+      </div>
+      <div className="border-2 border-yellow-400 px-2 py-2 inline-flex gap-2 items-center rounded">
+        <label className="whitespace-nowrap">Bônus:</label>
+        <input
+          type="text"
+          inputMode="numeric"
+          value={bonus}
+          onChange={(e) => {
+            const valor = e.target.value;
+            if (valor === "" || valor === "-") return;
+            const num = Number(valor.replace(/\D/g, ""));
+            if (Number.isFinite(num)) {
+              setBonus(Math.min(99, Math.max(-99, num)));
+            }
+          }}
+          className="w-14 text-xl text-center text-white bg-amber-950 rounded"
+        />
+
         <button
-          className="border w-8 py-1 text-xl bg-amber-950 rounded"
+          type="button"
+          className="border w-8 py-1 text-xl text-white bg-amber-950 rounded"
           onClick={() => setBonus(Math.max(-99, bonus - 1))}
         >
           -
         </button>
-        <span className="text-xl">{bonus}</span>
         <button
-          className="border w-8 py-1 text-xl bg-amber-950 rounded"
+          type="button"
+          className="border w-8 py-1 text-xl text-white bg-amber-950 rounded"
           onClick={() => setBonus(Math.min(99, bonus + 1))}
         >
           +
         </button>
-      </label>
+      </div>
     </div>
   );
 }

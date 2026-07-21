@@ -10,25 +10,31 @@ export default function HistoryItens({ item }: Props) {
   const numerosVisiveis = expandir ? item.rolls : item.rolls.slice(0, 9);
 
   return (
-    <div className="bg-zinc-800 p-3 rounded text-white">
-      {/* Cabeçalho — Dado | Total | Bónus */}
-      <div className="flex justify-between items-center mb-3 text-sm text-white">
-        <div className="flex flex-col gap-1">
+    <div
+      className="p-4 rounded-xl text-white mb-3"
+      style={{
+        background: "rgba(60, 15, 0, 0.5)",
+        backdropFilter: "blur(14px)",
+        boxShadow: "0 8px 32px rgba(0,0,0,0.5), 0 0 12px rgba(180,80,0,0.15)",
+      }}
+    >
+      {/* Cabeçalho */}
+      <div className="flex justify-between items-center mb-3 text-sm">
+        <div className="flex gap-2 text-white hover:text-black text-xs uppercase tracking-wide">
           <span>🎲 D{item.dado}</span>
-          <span>{item.bonus >= 0 ? `+${item.bonus}` : item.bonus} bónus</span>
+          <span>{item.bonus >= 0 ? `+${item.bonus}` : item.bonus} bônus</span>
         </div>
-        <p className="text-4xl font-bold text-white">Total: {item.valor}</p>
-        <span className="text-xs text-zinc-400">{item.horario}</span>
+        <p
+          className="text-3xl font-bold text-yellow-400 hover:bg-amber-300 hover:text-black"
+          style={{ textShadow: "0 0 10px rgba(255,180,0,0.5)" }}
+        >
+          {item.valor}
+        </p>
+        <span className="text-xs text-yellow-500">{item.horario}</span>
       </div>
 
-      {/* Linha de resumo */}
-      <p className="text-center text-xs text-zinc-400 mb-2">
-        Foi rolado {item.quantidade} dado{item.quantidade > 1 ? "s" : ""} D
-        {item.dado}
-      </p>
-
-      {/* Rolls individuais */}
-      <p className="break-all text-sm">
+      {/* Rolls */}
+      <p className="break-all text-sm text-white">
         [ {numerosVisiveis.join(", ")}
         {item.rolls.length > 9 && !expandir && ", ..."} ]
       </p>
@@ -36,9 +42,12 @@ export default function HistoryItens({ item }: Props) {
       {item.rolls.length > 9 && (
         <button
           onClick={() => setExpandir(!expandir)}
-          className="mt-2 text-sm text-blue-400 hover:text-blue-300"
+          className="mt-2 text-xs text-yellow-300 hover:text-white"
+          style={{ background: "none", border: "none", padding: 0 }}
         >
-          {expandir ? "▲" : "▼"}
+          {expandir
+            ? "▲ Mostrar menos"
+            : `▼ Ver todas as ${item.rolls.length} rolagens`}
         </button>
       )}
     </div>

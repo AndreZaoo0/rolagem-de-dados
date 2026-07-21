@@ -47,7 +47,7 @@ export default function CustomDiceButton({
             setMostrarInput(true);
           }
         }}
-        className="bg-red-800 hover:bg-red-800 text-white font-bold py-2 px-4 rounded"
+        className="bg-red-800 hover:bg-red-800 text-white hover:text-black py-2 px-4 rounded"
       >
         D+
       </button>
@@ -67,7 +67,7 @@ export default function CustomDiceButton({
 
           <button
             onClick={salvarDado}
-            className="bg-red-800 hover:bg-red-800 text-white px-3 py-1 rounded"
+            className="bg-red-800 hover:bg-red-800 text-white hover:text-black px-3 py-1 rounded"
           >
             OK
           </button>

@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
+html,
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #171310;
+  font-family: sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at bottom left,
+      #c45a00 0%,
+      #3b1200 40%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      #c45a00 0%,
+      #3b1200 40%,
+      transparent 60%
+    ),
+    #0d0000 !important;
 }
+
 /*tailwind >>>> css*/
 h1 {
-  @apply text-4xl font-bold text-center text-yellow-300;
+  @apply text-4xl text-center font-bold;
+  font-family: sans-serif;
 }
 h2 {
-  @apply text-3xl font-semibold text-yellow-300;
+  @apply text-3xl font-semibold;
+  font-family: sans-serif;
 }
 h3 {
-  @apply text-2xl font-medium text-purple-300;
+  @apply text-2xl font-medium;
+  font-family: sans-serif;
 }
 p {
-  @apply text-lg text-amber-200;
+  @apply text-lg;
+  font-family: sans-serif;
 }
+
 button {
-  @apply border-3 border-yellow-400 text-white px-2 py-2 rounded hover:bg-yellow-400 hover:text-black transition-colors duration-300;
+  @apply border-3 border-yellow-200 px-2 py-2 rounded transition-colors duration-300;
 }
 
 input:not(:in-range) {
-  @apply border-3 border-yellow-400 text-white px-2 py-1 rounded bg-amber-950;
+  @apply border-3 border-yellow-200 px-2 py-1 rounded transition-colors duration-300;
 }

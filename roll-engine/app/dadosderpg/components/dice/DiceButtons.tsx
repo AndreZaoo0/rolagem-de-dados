@@ -24,12 +24,12 @@ export default function DiceButtons({
 }: Props) {
   return (
     <div className="flex gap-2 justify-center items-center mt-4 flex-wrap">
-      <h2 className="flex gap-2 justify-center items-center mt-4 flex-wrap text-orange-500">
+      <h2 className="flex gap-2 justify-center items-center mt-4 flex-wrap">
         {dLados.map((lados, index) => (
           <button
             key={`${lados.valor}-${index}`}
             onClick={() => onGerarValorDado(lados.valor)}
-            className="bg-amber-950 text-white font-bold py-2 px-4 rounded"
+            className="bg-amber-950 text-white hover:text-black font-bold py-2 px-4 rounded"
           >
             D{lados.symbol}
           </button>
@@ -37,7 +37,7 @@ export default function DiceButtons({
         {dadoCustomizado && (
           <button
             onClick={() => onGerarValorDado(dadoCustomizado)}
-            className="bg-amber-950 hover:bg-amber-700 text-white font-bold py-2 px-4 rounded"
+            className="bg-red-800 text-white hover:text-black font-bold py-2 px-4 rounded"
           >
             D{dadoCustomizado}
           </button>
